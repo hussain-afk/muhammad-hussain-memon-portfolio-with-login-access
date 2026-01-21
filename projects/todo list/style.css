@@ -1,0 +1,230 @@
+:root {
+    --primary: #6366f1;
+    --danger: #ef4444;
+    --glass: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; /* Space for mobile screen edges */
+    background: radial-gradient(at top left, #1e3c72, transparent),
+                radial-gradient(at top right, #6366f1, transparent),
+                radial-gradient(at bottom left, #a8c0eb, transparent);
+    background-color: #0f172a;
+    overflow-x: hidden;
+}
+
+.container {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: clamp(20px, 5vw, 40px); /* Fluid padding based on screen size */
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+h2 {
+    color: white;
+    margin-bottom: 20px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-align: center;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+}
+
+/* Responsive Input Group */
+.input-group {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+input {
+    flex: 2 1 200px; /* Allow input to grow, but give it a base width */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: white;
+    outline: none;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+input:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+}
+
+/* Button Base Adjustments */
+#add-button, #copy-button, #clear-button {
+    flex: 1 1 auto; /* Allows buttons to resize on small screens */
+    white-space: nowrap;
+}
+
+#add-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s, background 0.2s;
+}
+
+#add-button:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+}
+
+/* List Styling */
+#todo-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.todo-item {
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 12px;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    animation: fadeIn 0.4s ease forwards;
+    gap: 10px;
+}
+
+/* Mobile Fix for Todo Items */
+@media (max-width: 480px) {
+    .todo-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    .actions {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* AS REQUESTED: No changes to edit/del button styles */
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-icon {
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: 0.2s;
+}
+
+.edit-btn { background: #eab308; color: white; }
+.del-btn { background: var(--danger); color: white; }
+
+.btn-icon:hover {
+    opacity: 0.8;
+    transform: scale(1.1);
+}
+
+/* Copy All Button */
+#copy-button {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+#copy-button:hover {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+}
+
+#copy-button::before { content: '📋'; font-size: 1.1rem; }
+
+/* Delete All Button */
+#clear-button {
+    background: rgba(239, 68, 68, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    color: #ff4d4d;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+#clear-button:hover {
+    background: #ef4444;
+    color: white;
+    border-color: #ef4444;
+}
+
+
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+}
+.footer span {
+    color: white;
+    font-weight: 600;
+    /* gradient color */
+    background: linear-gradient(45deg, #c6c7ff, #07ffac);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Animations & Scrollbar */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#todo-list::-webkit-scrollbar { width: 5px; }
+#todo-list::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 10px;
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Calculator--HTML | CSS | JS</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="main">
+        <div class="content">
+        <h1>Simple JS Calculator</h1>
+    </div>
+    <div class="calculator" >
+        <input type="text" class="display" id="display" role="textbox" aria-label="Calculator display" readonly>
+
+        <div class="keys">
+            <button class="btn-light" onclick="ac()">AC</button>
+            <button class="btn-light" onclick="del()">DEL</button>
+            <button class="btn-light" onclick="percent()">%</button>
+            <button class="btn-op" onclick="operator()">/</button>
+
+            <button onclick="n7()">7</button>
+            <button onclick="n8()">8</button>
+            <button onclick="n9()">9</button>
+            <button onclick="multiply()" class="btn-op">*</button>
+            <button onclick="n4()">4</button>
+            <button onclick="n5()">5</button>
+            <button onclick="n6()">6</button>
+            <button onclick="subtract()" class="btn-op">-</button>
+            <button onclick="n1()">1</button>
+            <button onclick="n2()">2</button>
+            <button onclick="n3()">3</button>
+            <button onclick="add()" class="btn-op">+</button>
+            <button onclick="n0()" class="span-2">0</button>
+            <button onclick="n00()">00</button>
+            <button onclick="calculate()" class="btn-accent" >=</button>
+        </div>
+    </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
